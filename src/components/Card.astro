@@ -4,14 +4,12 @@ interface Props {
   desc: string;
 }
 
-const { title, desc } = Astro.props as Props;
+const { title, desc } = Astro.props;
 ---
 
 <div class='card'>
   <h3>{title}</h3>
-  <p>
-    {desc}
-  </p>
+  <p>{desc}</p>
 </div>
 
 <style>

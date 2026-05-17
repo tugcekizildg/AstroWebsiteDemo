@@ -1,7 +1,79 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SectionHeader from '../components/SectionHeader.astro';
+import Card from '../components/Card.astro';
 ---
 
 <Layout title='About'>
-  <h1>About Page</h1>
+  <section class='page-content'>
+    <SectionHeader heading='About Astro' />
+    <div class='container'>
+      <p>
+        Astro is a modern front-end framework designed for building fast,
+        content-focused websites. It uses a unique <span
+          >“islands architecture”
+        </span>where most of the page is rendered as static HTML, and only the
+        interactive parts are hydrated with JavaScript when needed. This
+        approach reduces unnecessary client-side JavaScript and improves
+        performance by default, making pages load faster and stay lightweight.
+      </p>
+      <p>
+        Astro works with multiple frameworks like React, Vue, Svelte, and Solid
+        in the same project, allowing flexibility without locking you into a
+        single ecosystem. It also supports file-based routing, Markdown content,
+        and content collections for structured data management. This makes it
+        suitable for blogs, documentation sites, marketing pages, and modern
+        content-driven web applications where speed and simplicity are
+        priorities.
+      </p>
+      <Card
+        title='Use the tools you already love'
+        desc='Astro works with React, Vue, Svelte, and Solid in a single project.'
+      />
+      <h3>Deploy to anywhere, even the edge</h3>
+      <picture>
+        <source
+          srcset='/images/deploy-logos-small.png'
+          media='(max-width: 768px)'
+        />
+        <img
+          src='/images/deploy-logos.png'
+          alt='Cloudflare, Netlify, Vercel, and GitHub Pages, AWS, and Firebase logos'
+          class='logos'
+          loading='lazy'
+        />
+      </picture>
+      <p>
+        Deploy Astro sites to any modern hosting platform without extra
+        configuration. The framework outputs static assets by default, making it
+        compatible with services like Vercel, Netlify, GitHub Pages, Cloudflare
+        Pages, and traditional CDN-based infrastructure. Edge deployment support
+        ensures fast global delivery with minimal latency.
+      </p>
+
+      <h3>Join our Community</h3>
+      <p>
+        Join us in the Astro Discord to share with and get help from an active,
+        friendly community!
+      </p>
+
+      <ul>
+        <li>💬 Say hi in our <span>#introduce-yourself</span> channel!</li>
+        <li>
+          💬 Ask our Support Squad a question in our <span
+            >#support-threads</span
+          > channel!
+        </li>
+        <li>
+          💬 Share what you've been working on in our <span>#showcase</span> channel!
+        </li>
+      </ul>
+    </div>
+  </section>
 </Layout>
+<style>
+  span {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+</style>
