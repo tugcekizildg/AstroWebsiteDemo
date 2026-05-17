@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+  desc: string;
+}
+
+const { title, desc } = Astro.props as Props;
+---
+
+<div class='card'>
+  <h3>{title}</h3>
+  <p>
+    {desc}
+  </p>
+</div>
+
+<style>
+  .card {
+    background: var(--color-white);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    margin-block-end: 20px;
+    cursor: pointer;
+    transition:
+      transform 0.2s ease-in-out,
+      box-shadow 0.2s ease-in-out;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 2px 2px 4px var(--color-secondary);
+  }
+
+  .card p {
+    text-wrap: balance;
+  }
+</style>

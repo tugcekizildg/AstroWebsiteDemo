@@ -1,0 +1,90 @@
+---
+interface Props {
+  heading?: string;
+  text?: string;
+  showExtraContent?: boolean;
+}
+
+const {
+  heading = 'Welcome to Astro Website',
+  text = ' Build super fast HTML-first website using your favorite JavaScript frameworks.',
+  showExtraContent = true,
+} = Astro.props as Props;
+---
+
+<section class='showcase'>
+  <div class='showcase-text'>
+    <h1>{heading}</h1>
+    <p>
+      {text}
+    </p>
+  </div>
+
+  {
+    showExtraContent && (
+      <div class='showcase-img'>
+        <picture>
+          <source
+            srcset='/images/framework-logos-small.png'
+            media='(max-width: 768px)'
+          />
+          <img
+            src='/images/framework-logos.png'
+            alt='React, Svelte, Vue, Angular logos'
+            class='logos'
+            loading='lazy'
+          />
+        </picture>
+      </div>
+    )
+  }
+</section>
+
+<style>
+  /* Showcase */
+  .showcase {
+    height: auto;
+    background-color: var(--color-secondary);
+    background-image: linear-gradient(
+      to bottom,
+      var(--color-primary),
+      rgb(15 23 42 / 0)
+    );
+    padding: 30px;
+    color: var(--color-white);
+  }
+
+  .showcase-blog {
+    min-height: 300px;
+  }
+
+  .showcase-text {
+    max-width: 500px;
+    color: var(--color-white);
+    text-align: center;
+    margin: 50px auto;
+  }
+
+  .showcase h1 {
+    font-size: clamp(2.5rem, 2.2799rem + 0.939vw, 3.125rem);
+    color: var(--color-white);
+    margin-block-end: 20px;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .showcase p {
+    font-size: clamp(1.125rem, 0.993rem + 0.5634vw, 1.5rem);
+    margin-block-end: 20px;
+  }
+
+  .showcase-img {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .showcase-img img {
+    border-radius: 10px;
+    margin: auto;
+  }
+</style>

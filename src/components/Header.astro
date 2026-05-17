@@ -1,0 +1,60 @@
+<header class='header'>
+  <div class='container'>
+    <div class='logo'>
+      <a href='/'>
+        <img class='logo' src='/images/logo.svg' alt='Astro Logo' />
+      </a>
+    </div>
+    <nav>
+      <ul>
+        <li><a href='/'>Home</a></li>
+        <li><a href='/about'>About</a></li>
+        <li><a href='/blog'>Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<style>
+  .header {
+    height: 70px;
+    background: var(--color-primary);
+  }
+
+  .header .container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: 20px;
+  }
+
+  .header img {
+    height: 35px;
+    vertical-align: middle;
+  }
+
+  .header nav ul {
+    display: flex;
+  }
+
+  .header nav ul li {
+    padding-inline: 10px;
+  }
+
+  .header nav ul li a {
+    color: var(--color-white);
+    transition: color 0.3s ease-in-out;
+  }
+
+  .header nav ul li a:hover {
+    color: var(--color-accent);
+  }
+
+  .logo {
+    transition: transform 0.3s ease-in-out;
+  }
+
+  .logo:hover {
+    transform: translateY(-2px);
+  }
+</style>
