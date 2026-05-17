@@ -14,12 +14,12 @@ const { heading } = Astro.props as Props;
   h2 {
     font-size: clamp(2rem, 1.8239rem + 0.7512vw, 2.5rem);
     line-height: 1.2;
-    margin-block: 20px;
+    margin-block-start: 80px;
     white-space: nowrap;
     background: linear-gradient(
-      45deg,
+      90deg,
       var(--color-black),
-      var(--color-secondary)
+      var(--color-secondary) 50%
     );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;

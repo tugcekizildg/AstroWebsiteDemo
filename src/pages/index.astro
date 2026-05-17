@@ -2,9 +2,41 @@
 import Layout from '../layouts/Layout.astro';
 import Showcase from '../components/Showcase.astro';
 import Features from '../components/Features.astro';
+import Tabs from '../components/Tabs.astro';
+import SectionHeader from '../components/SectionHeader.astro';
 ---
 
 <Layout title='Astro Website'>
   <Showcase />
   <Features />
+  <section class='page-content'>
+    <SectionHeader heading='Get Started with Astro' />
+    <div class='container'>
+      <p>
+        Astro helps you build fast websites with less JavaScript by default. Use
+        the official create command below to scaffold a new project, choose a
+        template, install dependencies, and start development in minutes.
+      </p>
+
+      <Tabs
+        headings={['NPM', 'PNPM', 'YARN']}
+        contents={[
+          '$ npm create astro@latest',
+          '$ pnpm create astro@latest',
+          '$ yarn create astro',
+        ]}
+      />
+
+      <h3>Start Building</h3>
+      <p>
+        After creating your project, move into the project folder and start the
+        development server. Astro includes file-based routing, component
+        support, content collections, Markdown integration, and support for
+        frameworks like React, Vue, and Svelte. Edit your pages inside the <code
+          >src</code
+        >
+        directory and see changes instantly with hot reload during development.
+      </p>
+    </div>
+  </section>
 </Layout>

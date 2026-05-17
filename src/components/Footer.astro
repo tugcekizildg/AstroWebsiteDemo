@@ -1,0 +1,58 @@
+<footer class='footer'>
+  <div class='container'>
+    <div>
+      <h3>Astro</h3>
+      <p>Astro is a new kind of site, a superfast static site generator.</p>
+      <p>
+        Visit
+        <a href='https://astro.build'>astro.build</a> to learn more about Astro.
+      </p>
+    </div>
+    <div>
+      <h3>Links</h3>
+      <ul>
+        <li><a href='/'>Home</a></li>
+        <li><a href='/about'>About</a></li>
+        <li><a href='/blog'>Blog</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-primary);
+    color: var(--color-white);
+    text-align: center;
+    padding: 20px;
+    margin-block-start: 60px;
+  }
+
+  .footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer a {
+    color: var(--color-accent);
+  }
+
+  .footer a:hover {
+    text-decoration: underline;
+  }
+
+  .footer h3 {
+    margin-block-end: 10px;
+  }
+
+  .footer div:nth-child(1) {
+    text-align: left;
+  }
+
+  @media (max-width: 500px) {
+    .footer div:nth-child(2) {
+      display: none;
+    }
+  }
+</style>
