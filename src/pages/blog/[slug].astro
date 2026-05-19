@@ -1,0 +1,37 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+
+  return posts.map((post) => ({
+    params: {
+      slug: post.id,
+    },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout title={post.data.title}>
+  <section class='page-content'>
+    <div class='container'>
+      <h1>{post.data.title}</h1>
+      <p class='author'>{post.data.author}</p>
+      <span>{post.data.date.toLocaleDateString()}</span>
+      <Content />
+    </div>
+  </section>
+</Layout>
+<style>
+  .container {
+    max-width: 700px;
+  }
+  .author {
+    font-weight: bold;
+  }
+</style>

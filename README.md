@@ -1,3 +1,18 @@
+# Astro Demo Website about Astro
+
+## Screenshots
+
+Home Page![Home Page](/HomePageSc.png)
+<br>
+About Page
+![About Page](/AboutPageSc.png)
+<br>
+Blog Page
+![Blog Page](/BlogPageSc.png)
+<br>
+Slug
+![Blog Slug Page](/SlugBlogPageSc.png)
+
 # Astro Starter Kit: Minimal
 
 ```sh
